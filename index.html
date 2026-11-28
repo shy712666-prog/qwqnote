@@ -874,13 +874,8 @@ textarea{resize:vertical;min-height:50px}
 </div>
 </div>
 <div class="fg">
-<label class="fl">内容</label>
-<textarea id="fc">
-</textarea>
-</div>
-<div class="fg">
-<label class="fl">单次成本</label>
-<input id="fco">
+<div class="fl" style="display:flex;justify-content:space-between;align-items:center">内容<button type="button" class="btn bg bs" id="fcx" style="padding:3px 8px;font-size:11px" onclick="togFc()">展开编辑</button></div>
+<textarea id="fc" style="min-height:160px"></textarea>
 </div>
 <input type="hidden" id="fid">
 <div class="row" style="margin-top:6px">
@@ -1123,8 +1118,9 @@ function opIv(t){const e=!!t;$("idl").style.display=e?"":"none";const n=e?IV.fin
 function svIv(){const t=$("is").value,e=$("ia").value;if(!t||!e)return alert("请填写站点和金额");const n={type:curIT,siteId:t,amount:parseFloat(e),unit:$("iu").value,count:parseInt($("ic").value)||0,alts:parseInt($("ial").value)||0,rank:"invite"!==curIT?$("idt").value:"",perAmount:"invite"===curIT?parseFloat($("ipera").value)||0:0,autoCalc:"invite"===curIT&&$("iauto").checked,note:$("ino").value.trim(),claimed:true},l=$("iid").value;if(l){const t=IV.findIndex(t=>t.id===l);t>=0&&(IV[t]={...IV[t],...n})}else IV.push({id:gid(),...n});sa(),clM("m-iv"),rAll()}
 function dlIv(){const t=$("iid").value;showCf("删除记录？",()=>{IV=IV.filter(e=>e.id!==t),sa(),clM("m-iv"),rAll()})}
 function dlFl(t){t&&(t.preventDefault(),t.stopPropagation());const e=$("fid").value;showCf("删除日志？",()=>{F=F.filter(t=>t.id!==e),sa(),clM("m-fl"),rAll()})}
-function opFl(t){const e=!!t;if($("fdl").style.display=e?"":"none",e){const e=F.find(e=>e.id===t);$("fe").value=e.emoji||"",$("fs").value=e.start||"",$("fn").value=e.end||"",$("fc").value=e.content||"",$("fco").value=e.cost||"",$("fid").value=t}else["fe","fc","fco"].forEach(t=>$(t).value=""),$("fs").value=td(),$("fn").value="",$("fid").value="";opMo("m-fl")}let flPg=1,flPs=5;
-function svFl(){const t=$("fc").value.trim();if(!t)return alert("请填写内容");const e={emoji:$("fe").value.trim(),start:$("fs").value,end:$("fn").value,content:t,cost:$("fco").value.trim()},n=$("fid").value;if(n){const t=F.findIndex(t=>t.id===n);t>=0&&(F[t]={...F[t],...e})}else{const t={id:gid(),...e};F.push(t);const n=[...F].sort((t,e)=>{const n=(e.start||"").localeCompare(t.start||"");return n||((parseInt((e.id||"").slice(0,8),36)||0)-(parseInt((t.id||"").slice(0,8),36)||0))}).findIndex(e=>e.id===t.id);flPg=Math.floor(n/flPs)+1}sa(),clM("m-fl"),rAll()}
+function togFc(f){const t=$("fc"),o=f===!1?!1:t.dataset.big!=="1";t.dataset.big=o?"1":"";t.style.height=o?"60vh":"";$("fcx").textContent=o?"收起":"展开编辑";o&&t.focus()}
+function opFl(t){const e=!!t;if($("fdl").style.display=e?"":"none",e){const e=F.find(e=>e.id===t);$("fe").value=e.emoji||"",$("fs").value=e.start||"",$("fn").value=e.end||"",$("fc").value=e.content||"",$("fid").value=t}else["fe","fc"].forEach(t=>$(t).value=""),$("fs").value=td(),$("fn").value="",$("fid").value="";togFc(!1);opMo("m-fl")}let flPg=1,flPs=5;
+function svFl(){const t=$("fc").value.trim();if(!t)return alert("请填写内容");const e={emoji:$("fe").value.trim(),start:$("fs").value,end:$("fn").value,content:t},n=$("fid").value;if(n){const t=F.findIndex(t=>t.id===n);t>=0&&(F[t]={...F[t],...e})}else{const t={id:gid(),...e};F.push(t);const n=[...F].sort((t,e)=>{const n=(e.start||"").localeCompare(t.start||"");return n||((parseInt((e.id||"").slice(0,8),36)||0)-(parseInt((t.id||"").slice(0,8),36)||0))}).findIndex(e=>e.id===t.id);flPg=Math.floor(n/flPs)+1}sa(),clM("m-fl"),rAll()}
 function exportD(){const t={s:S,r:R,p:P,ck:CK,f:F,iv:IV,cm:CM,gl:GL,th:document.documentElement.getAttribute("data-theme")||"light",at:(new Date).toISOString()},e=new Blob([JSON.stringify(t)],{type:"application/json;charset=utf-8"}),n=URL.createObjectURL(e),l=document.createElement("a");l.href=n,l.download="api_backup_"+td()+".json",l.style.display="none",document.body.appendChild(l),l.click(),setTimeout(()=>{document.body.removeChild(l),URL.revokeObjectURL(n)},500)}
 function importD(t){const e=t.target.files&&t.target.files[0];if(!e)return;const n=new FileReader;n.onload=e=>{try{const t=String(e.target.result||"").replace(/^\uFEFF/,"").trim();if(!t)return alert("文件是空的");const n=JSON.parse(t);showCf("导入会覆盖当前数据，确认？",()=>{S=Array.isArray(n.sites)?n.sites:Array.isArray(n.s)?n.s:[],R=Array.isArray(n.recharges)?n.recharges:Array.isArray(n.r)?n.r:[],P=Array.isArray(n.prices)?n.prices:Array.isArray(n.p)?n.p:[],CK=Array.isArray(n.checkins)?n.checkins:Array.isArray(n.ck)?n.ck:[],F=Array.isArray(n.foodlogs)?n.foodlogs:Array.isArray(n.f)?n.f:[],IV=Array.isArray(n.invites)?n.invites:Array.isArray(n.iv)?n.iv:[],CM=Array.isArray(n.channels)?n.channels:Array.isArray(n.cm)?n.cm:[],GL=n.gl&&"object"==typeof n.gl&&!Array.isArray(n.gl)?n.gl:{};const t=n.theme||n.th;"dark"!==t&&"light"!==t||(document.documentElement.setAttribute("data-theme",t),localStorage.setItem("th",t)),sa(),rAll(),qUSw(qUnit),qCacheUI(),alert("导入完成")})}catch(t){console.error(t),alert("文件格式错误，导入失败")}finally{t.target.value=""}},n.onerror=()=>{alert("读取文件失败"),t.target.value=""},n.readAsText(e)}
 function clearAll(){showCf("确认清空所有数据？清空前最好先导出备份。",()=>{S=[],R=[],P=[],CK=[],F=[],IV=[],CM=[],GL={},["s","r","p","ck","f","iv","cm","gl"].forEach(t=>localStorage.removeItem(t)),sa(),rAll(),qUSw(qUnit),qCacheUI(),alert("已清空")})}let curPT="per-token",fFold="1"===localStorage.getItem("fFold");
