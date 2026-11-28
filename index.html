@@ -1339,7 +1339,7 @@ function rPr(){
  if($("ptsg").innerHTML=`
     <button class="btn bg bs ${"per-call"===curPT?"on":""}" data-type="per-call" onclick="switchPT('per-call')">按次</button>
     <button class="btn bg bs ${"per-token"===curPT?"on":""}" data-type="per-token" onclick="switchPT('per-token')">按量</button>
-    <button class="btn bg bs ${"cm"===curPT?"on":""}" data-type="cm" onclick="switchPT('cm')">仓库</button>${qoBtn()}
+    <button class="btn bg bs ${"cm"===curPT?"on":""}" data-type="cm" onclick="switchPT('cm')">仓库</button>
   `,"cm"===curPT)return $("pr-c").innerHTML=`
     <div class="cmgrid">
       <div class="cmpanel">
